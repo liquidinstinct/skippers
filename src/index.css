@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Maritime Heritage Modernism Color Palette */
+  /* Primary: Deep Navy - authority, trust, maritime heritage */
+  --primary: 207 78% 21%;
+  --primary-foreground: 40 30% 94%;
+  
+  /* Secondary: Slate Grey - secondary information, subtle depth */
+  --secondary: 210 30% 24%;
+  --secondary-foreground: 40 30% 94%;
+  
+  /* Accent: Brass Gold - nautical instruments, premium feel */
+  --accent: 43 85% 38%;
+  --accent-foreground: 207 78% 21%;
+  
+  /* Background & Text: Cream and Navy */
+  --background: 40 30% 94%;
+  --foreground: 207 78% 21%;
+  
+  /* Card styling */
+  --card: 0 0% 100%;
+  --card-foreground: 207 78% 21%;
+  
+  /* Popover styling */
+  --popover: 0 0% 100%;
+  --popover-foreground: 207 78% 21%;
+  
+  /* Muted colors for secondary content */
+  --muted: 40 20% 90%;
+  --muted-foreground: 207 20% 43%;
+  
+  /* Border and input colors */
+  --border: 40 15% 80%;
+  --input: 40 30% 94%;
+  
+  /* Ring color for focus states */
+  --ring: 43 85% 38%;
+  
+  /* Destructive colors */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 40 30% 94%;
+  
+  /* Border radius */
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: 207 78% 21%;
+  --primary-foreground: 40 20% 90%;
+  --secondary: 210 30% 24%;
+  --secondary-foreground: 40 20% 90%;
+  --accent: 43 85% 38%;
+  --accent-foreground: 207 78% 21%;
+  --background: 210 40% 8%;
+  --foreground: 40 20% 90%;
+  --card: 210 35% 14%;
+  --card-foreground: 40 20% 90%;
+  --popover: 210 35% 14%;
+  --popover-foreground: 40 20% 90%;
+  --muted: 210 30% 24%;
+  --muted-foreground: 210 15% 70%;
+  --border: 210 30% 24%;
+  --input: 210 35% 14%;
+  --ring: 43 85% 38%;
+  --destructive: 0 62% 60%;
+  --destructive-foreground: 210 40% 8%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lato', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+  
+  /* Maritime Heritage Modernism custom components */
+  .card-maritime {
+    @apply rounded-lg border border-border bg-card text-card-foreground shadow-sm;
+    border-left: 4px solid hsl(var(--accent));
+    transition: all 0.3s ease;
+  }
+  
+  .card-maritime:hover {
+    @apply shadow-md;
+    border-left-color: hsl(var(--primary));
+  }
+  
+  .maritime-divider {
+    position: relative;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent)), transparent);
+    margin: 2rem 0;
+  }
+  
+  .maritime-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: hsl(var(--accent));
+    border-radius: 50%;
+  }
+}
